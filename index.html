@@ -226,6 +226,28 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
 .spin-btn.alt { background: linear-gradient(90deg, #1f8a6e, #0d5c4a); color: #fff; }
 .spin-btn:disabled { opacity: .45; }
 .invite-btn { width: 100%; padding: 16px; border: none; border-radius: 18px; font-size: 15px; font-weight: 700; color: #fff; background: #ff6b6b; margin-bottom: 14px; }
+.pts-sub { font-size: 13px; opacity: .9; margin-top: 6px; line-height: 1.4; }
+.pts-countdown { background: #141414; color: #ffd27a; border-radius: 16px; padding: 12px 14px; font-weight: 600; text-align: center; margin-bottom: 4px; }
+.pts-h { font-family: Georgia, serif; font-size: 20px; margin: 22px 4px 10px; }
+.pts-h.light { color: #fff; }
+.pts-text { font-size: 14px; line-height: 1.5; color: #4a4639; margin: 0 4px 12px; }
+.pts-text.small { font-size: 13px; color: #8a8677; }
+.pts-text.light { color: #d9e8e2; }
+.pts-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pts-tile { border-radius: 20px; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.4; }
+.pts-tile b { font-size: 16px; }
+.pts-ico { font-size: 26px; }
+.pts-tile.t1 { background: #d6f3e8; }
+.pts-tile.t2 { background: #ffe4c4; }
+.pts-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.pts-lvl { border-radius: 18px; padding: 14px 10px; text-align: center; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.pts-lvl strong { font-size: 22px; }
+.pts-lvl.l1 { background: #f5d0b0; }
+.pts-lvl.l2 { background: #e2e8f0; }
+.pts-lvl.l3 { background: #ffe38a; }
+.pts-wheel-card { background: linear-gradient(160deg, #141414, #0d5c4a); border-radius: 26px; padding: 18px 16px; margin-top: 18px; color: #fff; }
+.pts-wheel-card .wheel-info { color: #ffd27a; }
+.pts-wheel-card .spin-btn.alt { background: #fff; color: #0d5c4a; }
 </style>
 </head>
 <body>
@@ -450,34 +472,81 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
     <div id="showcaseList" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
   </section>
   <!-- ===== Экран 6: баллы ===== -->
-<section id="s-points" class="screen">
-  <div class="pts-hero">
-    <div class="pts-label">Ваши баллы · 1 балл = 1 BYN</div>
-    <div class="pts-num"><span id="ptsNum">—</span> <small>баллов</small></div>
-    <span class="pts-chip" id="ptsLevel"></span>
-    <div class="pts-chip" id="ptsTimer" style="display:block;margin-top:10px;"></div>
+<section id=«s-points» class=«screen»>
+  <div class=«pts-hero»>
+    <div class=«pts-label»>Ваш баланс</div>
+    <div class=«pts-num»><span id=«ptsNum»>—</span> <small>баллов</small></div>
+    <div class=«pts-sub»>1 балл = 1 BYN · списание при заказе — в следующем обновлении</div>
+    <span class=«pts-chip» id=«ptsLevel»></span>
   </div>
-  <div class="pts-card">
-    <h3>🌟 Как копить баллы</h3>
-    <div class="pts-row">🧾 <span>Покупка: процент от заказа, 3%, 5% или 7% в зависимости от уровня</span></div>
-    <div class="pts-row">🤝 <span>Друг по вашей ссылке: вам +10, ему +20 при первом заказе</span></div>
+
+  <div class=«pts-countdown» id=«ptsTimer»></div>
+
+  <h2 class=«pts-h»>Как копить</h2>
+  <div class=«pts-tiles»>
+    <div class=«pts-tile t1»><div class=«pts-ico»>🧾</div><b>Покупки</b><span>Процент от каждого заказа зависит от вашего уровня</span></div>
+    <div class=«pts-tile t2»><div class=«pts-ico»>🤝</div><b>Друзья</b><span>Вам +10, другу +20 при его первом заказе</span></div>
   </div>
-  <button class="invite-btn" id="inviteBtn">🤝 Пригласить друга</button>
-  <div class="pts-card">
-    <h3>🎡 Колесо фортуны</h3>
-    <div class="wheel-wrap">
-      <canvas id="wheel" width="300" height="300" style="width:100%;height:auto;"></canvas>
-      <div class="wheel-pin">▼</div>
+
+  <h2 class=«pts-h»>Уровни</h2>
+  <p class=«pts-text»>Уровень зависит от того, сколько баллов вы уже заработали. Чем выше уровень, тем больше баллов возвращается с покупок.</p>
+  <div class=«pts-levels»>
+    <div class=«pts-lvl l1»><b>Бронза</b><span>с 0 баллов</span><strong>3%</strong></div>
+    <div class=«pts-lvl l2»><b>Серебро</b><span>от 100 баллов</span><strong>5%</strong></div>
+    <div class=«pts-lvl l3»><b>Золото</b><span>от 300 баллов</span><strong>7%</strong></div>
+  </div>
+  <p class=«pts-text small»>Пример: заказ на 100 BYN у Бронзы даёт 3 балла, у Золота — 7 баллов.</p>
+
+  <button class=«invite-btn» id=«inviteBtn»>🤝 Пригласить друга</button>
+
+  <div class=«pts-wheel-card»>
+    <h2 class=«pts-h light»>🎡 Колесо фортуны</h2>
+    <p class=«pts-text light»>Одно бесплатное вращение раз в 3 дня. Ещё вращение стоит 30 баллов. Призы сразу зачисляются на баланс.</p>
+    <div class=«wheel-wrap»>
+      <canvas id=«wheel» width=«300» height=«300» style=«width:100%;height:auto;»></canvas>
+      <div class=«wheel-pin»>▼</div>
     </div>
-    <div class="wheel-info" id="wheelInfo">Бесплатно раз в 3 дня, ещё одно за 30 баллов</div>
-    <button class="spin-btn" id="spinFree">🎁 Бесплатное вращение</button>
-    <button class="spin-btn alt" id="spinPaid">Крутить за 30 баллов</button>
+    <div class=«wheel-info» id=«wheelInfo»>Крутите и выигрывайте</div>
+    <button class=«spin-btn» id=«spinFree»>🎁 Бесплатное вращение</button>
+    <button class=«spin-btn alt» id=«spinPaid»>Крутить за 30 баллов</button>
   </div>
-  <div class="pts-card">
-    <h3>🏅 Уровни</h3>
-    <div class="pts-row">🥉 <span>Бронза, с 0 баллов заработано: 3% с покупок</span></div>
-    <div class="pts-row">🥈 <span>Серебро, от 100 баллов: 5%</span></div>
-    <div class="pts-row">🥇 <span>Золото, от 300 баллов: 7%</span></div>
+</section><section id=«s-points» class=«screen»>
+  <div class=«pts-hero»>
+    <div class=«pts-label»>Ваш баланс</div>
+    <div class=«pts-num»><span id=«ptsNum»>—</span> <small>баллов</small></div>
+    <div class=«pts-sub»>1 балл = 1 BYN · списание при заказе — в следующем обновлении</div>
+    <span class=«pts-chip» id=«ptsLevel»></span>
+  </div>
+
+  <div class=«pts-countdown» id=«ptsTimer»></div>
+
+  <h2 class=«pts-h»>Как копить</h2>
+  <div class=«pts-tiles»>
+    <div class=«pts-tile t1»><div class=«pts-ico»>🧾</div><b>Покупки</b><span>Процент от каждого заказа зависит от вашего уровня</span></div>
+    <div class=«pts-tile t2»><div class=«pts-ico»>🤝</div><b>Друзья</b><span>Вам +10, другу +20 при его первом заказе</span></div>
+  </div>
+
+  <h2 class=«pts-h»>Уровни</h2>
+  <p class=«pts-text»>Уровень зависит от того, сколько баллов вы уже заработали. Чем выше уровень, тем больше баллов возвращается с покупок.</p>
+  <div class=«pts-levels»>
+    <div class=«pts-lvl l1»><b>Бронза</b><span>с 0 баллов</span><strong>3%</strong></div>
+    <div class=«pts-lvl l2»><b>Серебро</b><span>от 100 баллов</span><strong>5%</strong></div>
+    <div class=«pts-lvl l3»><b>Золото</b><span>от 300 баллов</span><strong>7%</strong></div>
+  </div>
+  <p class=«pts-text small»>Пример: заказ на 100 BYN у Бронзы даёт 3 балла, у Золота — 7 баллов.</p>
+
+  <button class=«invite-btn» id=«inviteBtn»>🤝 Пригласить друга</button>
+
+  <div class=«pts-wheel-card»>
+    <h2 class=«pts-h light»>🎡 Колесо фортуны</h2>
+    <p class=«pts-text light»>Одно бесплатное вращение раз в 3 дня. Ещё вращение стоит 30 баллов. Призы сразу зачисляются на баланс.</p>
+    <div class=«wheel-wrap»>
+      <canvas id=«wheel» width=«300» height=«300» style=«width:100%;height:auto;»></canvas>
+      <div class=«wheel-pin»>▼</div>
+    </div>
+    <div class=«wheel-info» id=«wheelInfo»>Крутите и выигрывайте</div>
+    <button class=«spin-btn» id=«spinFree»>🎁 Бесплатное вращение</button>
+    <button class=«spin-btn alt» id=«spinPaid»>Крутить за 30 баллов</button>
   </div>
 </section>
 </main>
