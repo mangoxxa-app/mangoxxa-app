@@ -472,45 +472,45 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
     <div id="showcaseList" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
   </section>
   <!-- ===== Экран 6: баллы ===== -->
-<section id="s-points" class=«screen»>
-  <div class=«pts-hero»>
-    <div class=«pts-label»>Ваш баланс</div>
-    <div class=«pts-num»><span id=«ptsNum»>—</span> <small>баллов</small></div>
-    <div class=«pts-sub»>1 балл = 1 BYN · списание при заказе — в следующем обновлении</div>
-    <span class=«pts-chip» id=«ptsLevel»></span>
+
+<section id="s-points" class="screen">
+  <div class="pts-hero">
+    <div class="pts-label">Ваш баланс</div>
+    <div class="pts-num"><span id="ptsNum">—</span> <small>баллов</small></div>
+    <div class="pts-sub">1 балл = 1 BYN · списание при заказе — в следующем обновлении</div>
+    <span class="pts-chip" id="ptsLevel"></span>
   </div>
 
-  <div class=«pts-countdown» id=«ptsTimer»></div>
+  <div class="pts-countdown" id="ptsTimer"></div>
 
-  <h2 class=«pts-h»>Как копить</h2>
-  <div class=«pts-tiles»>
-    <div class=«pts-tile t1»><div class=«pts-ico»>🧾</div><b>Покупки</b><span>Процент от каждого заказа зависит от вашего уровня</span></div>
-    <div class=«pts-tile t2»><div class=«pts-ico»>🤝</div><b>Друзья</b><span>Вам +10, другу +20 при его первом заказе</span></div>
+  <h2 class="pts-h">Как копить</h2>
+  <div class="pts-tiles">
+    <div class="pts-tile t1"><div class="pts-ico">🧾</div><b>Покупки</b><span>Процент от каждого заказа зависит от вашего уровня</span></div>
+    <div class="pts-tile t2"><div class="pts-ico">🤝</div><b>Друзья</b><span>Вам +10, другу +20 при его первом заказе</span></div>
   </div>
 
-  <h2 class=«pts-h»>Уровни</h2>
-  <p class=«pts-text»>Уровень зависит от того, сколько баллов вы уже заработали. Чем выше уровень, тем больше баллов возвращается с покупок.</p>
-  <div class=«pts-levels»>
-    <div class=«pts-lvl l1»><b>Бронза</b><span>с 0 баллов</span><strong>3%</strong></div>
-    <div class=«pts-lvl l2»><b>Серебро</b><span>от 100 баллов</span><strong>5%</strong></div>
-    <div class=«pts-lvl l3»><b>Золото</b><span>от 300 баллов</span><strong>7%</strong></div>
+  <h2 class="pts-h">Уровни</h2>
+  <p class="pts-text">Уровень зависит от того, сколько баллов вы уже заработали. Чем выше уровень, тем больше баллов возвращается с покупок.</p>
+  <div class="pts-levels">
+    <div class="pts-lvl l1"><b>Бронза</b><span>с 0 баллов</span><strong>3%</strong></div>
+    <div class="pts-lvl l2"><b>Серебро</b><span>от 100 баллов</span><strong>5%</strong></div>
+    <div class="pts-lvl l3"><b>Золото</b><span>от 300 баллов</span><strong>7%</strong></div>
   </div>
-  <p class=«pts-text small»>Пример: заказ на 100 BYN у Бронзы даёт 3 балла, у Золота — 7 баллов.</p>
+  <p class="pts-text small">Пример: заказ на 100 BYN у Бронзы даёт 3 балла, у Золота — 7 баллов.</p>
 
-  <button class=«invite-btn» id=«inviteBtn»>🤝 Пригласить друга</button>
+  <button class="invite-btn" id="inviteBtn">🤝 Пригласить друга</button>
 
-  <div class=«pts-wheel-card»>
-    <h2 class=«pts-h light»>🎡 Колесо фортуны</h2>
-    <p class=«pts-text light»>Одно бесплатное вращение раз в 3 дня. Ещё вращение стоит 30 баллов. Призы сразу зачисляются на баланс.</p>
-    <div class=«wheel-wrap»>
-      <canvas id=«wheel» width=«300» height=«300» style=«width:100%;height:auto;»></canvas>
-      <div class=«wheel-pin»>▼</div>
+  <div class="pts-wheel-card">
+    <h2 class="pts-h light">🎡 Колесо фортуны</h2>
+    <p class="pts-text light">Одно бесплатное вращение раз в 3 дня. Ещё вращение стоит 30 баллов. Призы сразу зачисляются на баланс.</p>
+    <div class="wheel-wrap">
+      <canvas id="wheel" width="300" height="300" style="width:100%;height:auto;"></canvas>
+      <div class="wheel-pin">▼</div>
     </div>
-    <div class=«wheel-info» id=«wheelInfo»>Крутите и выигрывайте</div>
-    <button class=«spin-btn» id=«spinFree»>🎁 Бесплатное вращение</button>
-    <button class=«spin-btn alt» id=«spinPaid»>Крутить за 30 баллов</button>
+    <div class="wheel-info" id="wheelInfo">Крутите и выигрывайте</div>
+    <button class="spin-btn" id="spinFree">🎁 Бесплатное вращение</button>
+    <button class="spin-btn alt" id="spinPaid">Крутить за 30 баллов</button>
   </div>
-
 </section>
 </main>
 
