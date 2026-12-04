@@ -206,6 +206,26 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
 .tab.on { background: var(--ink); color: #fff; font-weight: 600; }
 .tab.on span:first-child { filter: none; opacity: 1; transform: scale(1.1); }
   .banner { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  /* ===== баллы ===== */
+.pts-hero { position: relative; overflow: hidden; border-radius: 28px; padding: 24px 20px; margin-bottom: 16px; color: #fff;
+  background: linear-gradient(135deg, #0d5c4a 0%, #1f8a6e 55%, #ffb020 140%); }
+.pts-label { font-size: 13px; opacity: .85; }
+.pts-num { font-size: 44px; font-weight: 800; font-family: Georgia, serif; line-height: 1.1; margin-top: 4px; }
+.pts-num small { font-size: 16px; font-weight: 400; }
+.pts-chip { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.22); font-size: 13px; }
+.pts-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 16px; margin-bottom: 14px; }
+.pts-card h3 { margin: 0 0 10px; font-size: 16px; }
+.pts-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; margin-bottom: 8px; font-size: 14px; line-height: 1.4; }
+.pts-row:nth-child(odd) { background: #fff4e6; }
+.pts-row:nth-child(even) { background: #e6f6f0; }
+.wheel-wrap { position: relative; width: 300px; max-width: 100%; margin: 0 auto; }
+.wheel-pin { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); font-size: 26px; color: #c23b3b; }
+.wheel-info { min-height: 22px; text-align: center; font-weight: 600; margin-top: 10px; }
+.spin-btn { width: 100%; margin-top: 10px; padding: 14px; border: none; border-radius: 16px; font-size: 15px; font-weight: 700; color: #141414;
+  background: linear-gradient(90deg, #ffb020, #ff8a1f); }
+.spin-btn.alt { background: linear-gradient(90deg, #1f8a6e, #0d5c4a); color: #fff; }
+.spin-btn:disabled { opacity: .45; }
+.invite-btn { width: 100%; padding: 16px; border: none; border-radius: 18px; font-size: 15px; font-weight: 700; color: #fff; background: #ff6b6b; margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -429,6 +449,37 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
     </div>
     <div id="showcaseList" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
   </section>
+  <!-- ===== Экран 6: баллы ===== -->
+<section id="s-points" class="screen">
+  <div class="pts-hero">
+    <div class="pts-label">Ваши баллы · 1 балл = 1 BYN</div>
+    <div class="pts-num"><span id="ptsNum">—</span> <small>баллов</small></div>
+    <span class="pts-chip" id="ptsLevel"></span>
+    <div class="pts-chip" id="ptsTimer" style="display:block;margin-top:10px;"></div>
+  </div>
+  <div class="pts-card">
+    <h3>🌟 Как копить баллы</h3>
+    <div class="pts-row">🧾 <span>Покупка: процент от заказа, 3%, 5% или 7% в зависимости от уровня</span></div>
+    <div class="pts-row">🤝 <span>Друг по вашей ссылке: вам +10, ему +20 при первом заказе</span></div>
+  </div>
+  <button class="invite-btn" id="inviteBtn">🤝 Пригласить друга</button>
+  <div class="pts-card">
+    <h3>🎡 Колесо фортуны</h3>
+    <div class="wheel-wrap">
+      <canvas id="wheel" width="300" height="300" style="width:100%;height:auto;"></canvas>
+      <div class="wheel-pin">▼</div>
+    </div>
+    <div class="wheel-info" id="wheelInfo">Бесплатно раз в 3 дня, ещё одно за 30 баллов</div>
+    <button class="spin-btn" id="spinFree">🎁 Бесплатное вращение</button>
+    <button class="spin-btn alt" id="spinPaid">Крутить за 30 баллов</button>
+  </div>
+  <div class="pts-card">
+    <h3>🏅 Уровни</h3>
+    <div class="pts-row">🥉 <span>Бронза, с 0 баллов заработано: 3% с покупок</span></div>
+    <div class="pts-row">🥈 <span>Серебро, от 100 баллов: 5%</span></div>
+    <div class="pts-row">🥇 <span>Золото, от 300 баллов: 7%</span></div>
+  </div>
+</section>
 </main>
 
 <nav class="tabbar">
@@ -437,6 +488,7 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
   <button class="tab" data-screen="s-howto"><span>📘</span>Инструкция</button>
   <button class="tab" data-screen="s-manager"><span>💬</span>Менеджер</button>
     <button class="tab" data-screen="s-showcase"><span>🛍</span>Выкупы</button>
+  <button class="tab" data-screen="s-points"><span>⭐</span>Баллы</button>
 </nav>
 
 <script>
@@ -584,7 +636,7 @@ function calc() {
   const goods = cny * CONFIG.CNY_RATE;
   const service = Math.max(goods * CONFIG.SERVICE_PERCENT / 100, CONFIG.SERVICE_MIN);
   const shipping = shippingCost(kg, state.method);
-  const disc = refId && refId !== myId ? 20 : 0;
+  const disc = 0;
 const total = Math.max(0, goods + service + shipping - disc);
   const days = state.method === 'air' ? '3–7 дней' : '15–25 дней';
 
@@ -687,20 +739,118 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b && /отправ/i.test(b.textContent)) confetti();
 });
-  // кнопка «Поделиться»
+ // ===== БАЛЛЫ =====
+const POINTS_API = 'https://script.google.com/macros/s/AKfycbxdKZ2R-C-EJpez0_tFkVQVKMPmpyQAR7R-iHTmuUI7GYW-F6dpA248fPu-kecNgiB5/exec';
+const WHEEL_SECTORS = [
+  { v: 0,  label: 'Не повезло', color: '#f1efe9', text: '#8a8677' },
+  { v: 1,  label: '1 BYN',  color: '#ffd9b8', text: '#141414' },
+  { v: 2,  label: '2 BYN',  color: '#d6f3e8', text: '#141414' },
+  { v: 5,  label: '5 BYN',  color: '#ffb020', text: '#141414' },
+  { v: 10, label: '10 BYN', color: '#0d5c4a', text: '#ffffff' },
+];
+const DEADLINE = new Date('2026-12-09T22:00:00+03:00');
+const wctx = $('wheel').getContext('2d');
+let wheelRot = 0, spinning = false;
+
+function ptsApi(params) {
+  return new Promise((resolve, reject) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1000);
+    const qs = new URLSearchParams({ ...params, callback: cb });
+    const s = document.createElement('script');
+    const t = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
+    function cleanup() { clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error('net')); };
+    s.src = POINTS_API + '?' + qs.toString();
+    document.body.appendChild(s);
+  });
+}
+function fmtLeft(ms) {
+  const h = Math.ceil(ms / 3600000);
+  return h >= 24 ? Math.floor(h / 24) + ' дн ' + (h % 24) + ' ч' : h + ' ч';
+}
+function drawWheel(rot) {
+  const n = WHEEL_SECTORS.length, r = 140, c = 150, arc = 2 * Math.PI / n;
+  wctx.clearRect(0, 0, 300, 300);
+  WHEEL_SECTORS.forEach((s, i) => {
+    const a0 = -Math.PI / 2 + i * arc + rot;
+    wctx.beginPath(); wctx.moveTo(c, c); wctx.arc(c, c, r, a0, a0 + arc); wctx.closePath();
+    wctx.fillStyle = s.color; wctx.fill();
+    wctx.strokeStyle = '#fff'; wctx.lineWidth = 3; wctx.stroke();
+    wctx.save(); wctx.translate(c, c); wctx.rotate(a0 + arc / 2);
+    wctx.textAlign = 'right'; wctx.fillStyle = s.text;
+    wctx.font = 'bold 15px -apple-system, sans-serif';
+    wctx.fillText(s.label, r - 16, 5); wctx.restore();
+  });
+  wctx.beginPath(); wctx.arc(c, c, 18, 0, 2 * Math.PI); wctx.fillStyle = '#141414'; wctx.fill();
+}
+function spinTo(prize) {
+  const idx = WHEEL_SECTORS.findIndex(s => s.v === prize);
+  const n = WHEEL_SECTORS.length, arc = 2 * Math.PI / n;
+  const want = -(idx + 0.5) * arc;
+  const cur = wheelRot % (2 * Math.PI);
+  const delta = ((want - cur) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const from = wheelRot, to = wheelRot + 5 * 2 * Math.PI + delta;
+  const t0 = performance.now(), dur = 3800;
+  return new Promise(res => {
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      wheelRot = from + (to - from) * e;
+      drawWheel(wheelRot);
+      if (p < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+function renderPts(b) {
+  $('ptsNum').textContent = b.pts;
+  $('ptsLevel').textContent = b.level + ' · ' + b.pct + '% с покупок';
+  $('spinFree').disabled = spinning || !b.freeReady;
+  $('spinFree').textContent = b.freeReady ? '🎁 Бесплатное вращение' : '🎁 Бесплатно через ' + fmtLeft(b.freeInMs);
+  $('spinPaid').disabled = spinning || b.pts < 30;
+}
+async function loadPts() {
+  if (!myId) { $('ptsNum').textContent = '—'; $('ptsLevel').textContent = 'Откройте через бота'; return; }
+  try { renderPts(await ptsApi({ action: 'balance', id: myId })); }
+  catch (e) { $('ptsLevel').textContent = 'Нет связи, обновите позже'; }
+}
+async function doSpin(mode) {
+  if (spinning) return;
+  spinning = true;
+  $('spinFree').disabled = $('spinPaid').disabled = true;
+  try {
+    const r = await ptsApi({ action: 'spin', id: myId, mode });
+    if (r.error) {
+      spinning = false;
+      $('wheelInfo').textContent = r.error === 'not_ready' ? 'Бесплатное вращение ещё не готово' : 'Недостаточно баллов';
+      return loadPts();
+    }
+    await spinTo(r.prize);
+    spinning = false;
+    $('wheelInfo').textContent = r.prize ? '🎉 Выпало ' + r.prize + ' BYN! Баллы уже на балансе' : 'В следующий раз повезёт!';
+    if (r.prize) confetti();
+    loadPts();
+  } catch (e) {
+    spinning = false;
+    $('wheelInfo').textContent = 'Нет связи, попробуйте позже';
+    loadPts();
+  }
+}
+function tickDeadline() {
+  const ms = DEADLINE - Date.now();
+  $('ptsTimer').textContent = ms > 0 ? '⏳ Выкуп закрывается через ' + fmtLeft(ms) : 'Выкуп завершён';
+}
 const shareUrl = 'https://t.me/mangoxxa_calc_bot' + (myId ? '?start=ref' + myId : '');
-const shareText = 'Считаю стоимость выкупа в Mangoxxa, очень удобно 👇';
-const shareBtn = document.createElement('button');
-shareBtn.textContent = `🎁 Пригласите друга: ему −20 BYN (≈${Math.round(20*CONFIG.RUB_PER_BYN)} ₽), вам +10 BYN (≈${Math.round(10*CONFIG.RUB_PER_BYN)} ₽) за каждого`;
-const shareHint = document.createElement('div');
-shareHint.textContent = 'Друг получит скидку 20 BYN на выкуп, а вы 10 BYN за каждого приглашённого.';
-shareHint.style.cssText = 'font-size:12px;color:#8a8677;margin-top:6px;text-align:center;line-height:1.5;';
-shareBtn.style.cssText = 'width:100%;margin-top:10px;padding:14px;border:1px solid #e3dfd4;background:#fff;border-radius:14px;font-size:15px;color:#141414;';
-shareBtn.onclick = () => {
-  const url = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText);
+$('inviteBtn').onclick = () => {
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent('Считаю выкуп в Mangoxxa, заходи 👇');
   if (tg?.openTelegram) tg.openTelegram(url); else window.open(url, '_blank');
 };
-$('contact')?.insertAdjacentElement('afterend', shareBtn);
+$('spinFree').onclick = () => doSpin('free');
+$('spinPaid').onclick = () => doSpin('paid');
+drawWheel(0);
+loadPts();
+tickDeadline();
+setInterval(tickDeadline, 60000);
  // витрина на отдельной вкладке
 const SHOWCASE_DISCOUNT_BYN = 10;
 const SHOWCASE = [
