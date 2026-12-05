@@ -477,6 +477,8 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
   <div class="pts-hero">
     <div class="pts-label">Ваш баланс</div>
     <div class="pts-num"><span id="ptsNum">—</span> <small>баллов</small></div>
+    <div class="pts-sub" id="ptsRub"></div>
+    <div class="pts-sub" id="ptsRub"></div>
     <div class="pts-sub">1 балл = 1 BYN · списание при заказе — в следующем обновлении</div>
     <span class="pts-chip" id="ptsLevel"></span>
   </div>
@@ -527,7 +529,7 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
 // ===== НАСТРОЙКИ =====
 const CONFIG = {
   CNY_RATE: 0.55,            // курс юаня к BYN
-  RUB_PER_BYN: 29,           // сколько рублей в 1 BYN — ПРОВЕРЬТЕ актуальный курс (НБРБ)
+  RUB_PER_BYN: 28,           // сколько рублей в 1 BYN — ПРОВЕРЬТЕ актуальный курс (НБРБ)
   SERVICE_PERCENT: 5,        // комиссия байера, %
   SERVICE_MIN: 5,            // минимальная комиссия, BYN
   ECON_PER_KG: 20,           // эконом, BYN/кг
@@ -774,11 +776,12 @@ document.addEventListener('click', e => {
  // ===== БАЛЛЫ =====
 const POINTS_API = 'https://script.google.com/macros/s/AKfycbxdKZ2R-C-EJpez0_tFkVQVKMPmpyQAR7R-iHTmuUI7GYW-F6dpA248fPu-kecNgiB5/exec';
 const WHEEL_SECTORS = [
-  { v: 0,  label: 'Не повезло', color: '#f1efe9', text: '#8a8677' },
-  { v: 1,  label: '1 BYN',  color: '#ffd9b8', text: '#141414' },
-  { v: 2,  label: '2 BYN',  color: '#d6f3e8', text: '#141414' },
-  { v: 5,  label: '5 BYN',  color: '#ffb020', text: '#141414' },
-  { v: 10, label: '10 BYN', color: '#0d5c4a', text: '#ffffff' },
+  { v: 0,   label: 'Не повезло', color: '#f1efe9', text: '#8a8677' },
+{ v: 1,   label: '1 BYN',   color: '#ffd9b8', text: '#141414' },
+{ v: 2,   label: '2 BYN',   color: '#d6f3e8', text: '#141414' },
+{ v: 2.5, label: '2.5 BYN', color: '#c7e9ff', text: '#141414' },
+{ v: 5,   label: '5 BYN',   color: '#ffb020', text: '#141414' },
+{ v: 10,  label: '10 BYN',  color: '#0d5c4a', text: '#ffffff' },
 ];
 const DEADLINE = new Date('2026-12-09T22:00:00+03:00');
 const wctx = $('wheel').getContext('2d');
@@ -836,6 +839,7 @@ function spinTo(prize) {
 }
 function renderPts(b) {
   $('ptsNum').textContent = b.pts;
+  $('ptsRub').textContent = '≈ ' + Math.round(b.pts * CONFIG.RUB_PER_BYN).toLocaleString('ru-RU') + ' ₽';
   $('ptsLevel').textContent = b.level + ' · ' + b.pct + '% с покупок';
   $('spinFree').disabled = spinning || !b.freeReady;
   $('spinFree').textContent = b.freeReady ? '🎁 Бесплатное вращение' : '🎁 Бесплатно через ' + fmtLeft(b.freeInMs);
