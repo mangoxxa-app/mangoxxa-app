@@ -286,6 +286,65 @@ body {
 .intro-card {
   background: var(--card) !important;
 }
+ /* ===== СПОКОЙНАЯ ТЁМНАЯ ТЕМА ===== */
+:root {
+  --bg: #0b0e0c;
+  --card: #131816;
+  --card2: #1a211e;
+  --ink: #e8ece9;
+  --text: #e8ece9;
+  --hint: #8f9a93;
+  --line: #253029;
+  --accent: #3ddc97;
+  --ok: #3ddc97;
+  --err: #ff7676;
+}
+body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text);
+}
+.fcard, .tip, .pts-card, .card, .pts-wheel-card {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+.fcard .ic {
+  background: var(--card2) !important;
+}
+.chip, .seg button, .tab, .pastebtn {
+  background: var(--card2) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+.chip.on, .seg button.on, .tab.on {
+  background: var(--accent) !important;
+  color: #06100b !important;
+  border-color: var(--accent) !important;
+}
+.pastebtn, .cta, .invite-btn, .pts-wheel-card .spin-btn.alt {
+  background: var(--accent) !important;
+  color: #06100b !important;
+}
+input, textarea, select {
+  background: var(--card2) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+.pts-tile.t1, .pts-tile.t2,
+.pts-lvl.l1, .pts-lvl.l2, .pts-lvl.l3,
+.pts-row:nth-child(odd), .pts-row:nth-child(even) {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+}
+.pts-hero {
+  background: linear-gradient(135deg, #123d30 0%, #0b0e0c 100%) !important;
+}
+.spin-btn.alt {
+  background: var(--card2) !important;
+  color: var(--accent) !important;
+} 
 </style>
 </head>
 <body>
