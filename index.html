@@ -345,6 +345,51 @@ input, textarea, select {
   background: var(--card2) !important;
   color: var(--accent) !important;
 } 
+  /* ===== ДОЛГИЕ ЭЛЕМЕНТЫ: ДОСТАВКА, ИТОГО, НИЖНЕЕ МЕНЮ ===== */
+.ship {
+  background: var(--card2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+}
+.ship.on {
+  background: var(--card) !important;
+  border: 2px solid var(--accent) !important;
+  box-shadow: none !important;
+}
+.ship-days, .ship-usd {
+  color: var(--hint) !important;
+}
+.ship-price, .ship-price * {
+  color: var(--text) !important;
+}
+.ship.on .ship-price {
+  color: var(--accent) !important;
+}
+.result {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+}
+.tabbar {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+.tab {
+  background: var(--card2) !important;
+  color: var(--hint) !important;
+}
+.tab.on {
+  background: var(--accent) !important;
+  color: #06100b !important;
+}
+input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--accent);
+  background: var(--card2) !important;
+  border: 1px solid var(--line) !important;
+}
 </style>
 </head>
 <body>
