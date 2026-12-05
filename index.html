@@ -344,6 +344,7 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
           <input id="city" placeholder="Минск">
         </div>
       </div>
+            <label class="spend" id="spendRow" style="display:none"><input type="checkbox" id="spendChk"> <span id="spendInfo"></span></label>
       <label>Комментарий</label>
       <textarea id="comment" rows="2" placeholder="Необязательно"></textarea>
     </div>
@@ -672,7 +673,9 @@ function calc() {
   const service = Math.max(goods * CONFIG.SERVICE_PERCENT / 100, CONFIG.SERVICE_MIN);
   const shipping = shippingCost(kg, state.method);
   const disc = 0;
-const total = Math.max(0, goods + service + shipping - disc);
+  const gross = Math.max(0, goods + service + shipping - disc);
+  const spend = ($('spendChk') && $('spendChk').checked) ? Math.min(window.userPts || 0, Math.floor(gross)) : 0;
+  const total = gross - spend;
   const days = state.method === 'air' ? '3–7 дней' : '15–25 дней';
 
   tween($('total'), total, v => v.toFixed(2) + ' BYN');
@@ -682,7 +685,8 @@ const total = Math.max(0, goods + service + shipping - disc);
     `<div class="res-line"><span>Комиссия ${CONFIG.SERVICE_PERCENT}%</span><b>${service.toFixed(2)} BYN</b></div>` +
     `<div class="res-line"><span>Доставка, ${days}</span><b>${shipping.toFixed(2)} BYN</b></div>`;
 if (disc) $('rows').innerHTML += `<div class="res-line"><span>Скидка по приглашению</span><b>-${disc} BYN</b></div>`;
-  return { cny, kg, total };
+    if (spend) $('rows').innerHTML += `<div class="res-line"><span>Списано баллов</span><b>-${spend} BYN</b></div>`;
+    return { cny, kg, total, spend };
 }
 
 function showError(msg) {
@@ -713,6 +717,7 @@ $('send').onclick = () => {
     comment: $('comment').value.trim(),
     total_byn: c.total.toFixed(2),
     ref: refId,
+    spent_pts: c.spend || 0,
   }));
 };
 
@@ -844,6 +849,9 @@ function spinTo(prize) {
   });
 }
 function renderPts(b) {
+    window.userPts = b.pts;
+  $('spendRow').style.display = b.pts > 0 ? 'block' : 'none';
+  $('spendInfo').textContent = 'Списать баллы (у вас ' + b.pts + ')';
   $('ptsNum').textContent = b.pts;
   $('ptsRub').textContent = '≈ ' + Math.round(b.pts * CONFIG.RUB_PER_BYN).toLocaleString('ru-RU') + ' ₽';
   $('ptsLevel').textContent = b.level + ' · ' + b.pct + '% с покупок';
@@ -890,6 +898,7 @@ $('inviteBtn').onclick = () => {
 $('spinFree').onclick = () => doSpin('free');
 $('spinPaid').onclick = () => doSpin('paid');
 drawWheel(0);
+$('spendChk').onchange = calc;  
 loadPts();
 tickDeadline();
 setInterval(tickDeadline, 60000);
