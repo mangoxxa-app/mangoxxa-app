@@ -248,6 +248,7 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
 .pts-wheel-card { background: linear-gradient(160deg, #141414, #0d5c4a); border-radius: 26px; padding: 18px 16px; margin-top: 18px; color: #fff; }
 .pts-wheel-card .wheel-info { color: #ffd27a; }
 .pts-wheel-card .spin-btn.alt { background: #fff; color: #0d5c4a; }
+  #spinPaid { display: none; }
 </style>
 </head>
 <body>
@@ -504,7 +505,7 @@ details p { color: #5f5c52; font-size: 14px; line-height: 1.6; margin: 10px 0 0;
 
   <div class="pts-wheel-card">
     <h2 class="pts-h light">🎡 Колесо фортуны</h2>
-    <p class="pts-text light">Одно бесплатное вращение раз в 3 дня. Ещё вращение стоит 30 баллов. Призы сразу зачисляются на баланс.</p>
+        <p class="pts-text light">Одно бесплатное вращение раз в 3 дня. Призы сразу зачисляются на баланс.</p>
     <div class="wheel-wrap">
       <canvas id="wheel" width="300" height="300" style="width:100%;height:auto;"></canvas>
       <div class="wheel-pin">▼</div>
@@ -815,7 +816,12 @@ function drawWheel(rot) {
     wctx.save(); wctx.translate(c, c); wctx.rotate(a0 + arc / 2);
     wctx.textAlign = 'right'; wctx.fillStyle = s.text;
     wctx.font = 'bold 15px -apple-system, sans-serif';
-    wctx.fillText(s.label, r - 16, 5); wctx.restore();
+        wctx.fillText(s.label, r - 16, s.v > 0 ? -3 : 5);
+    if (s.v > 0) {
+      wctx.font = '10px -apple-system, sans-serif';
+      wctx.fillText('≈ ' + Math.round(s.v * CONFIG.RUB_PER_BYN) + ' ₽', r - 16, 10);
+    }
+    wctx.restore();
   });
   wctx.beginPath(); wctx.arc(c, c, 18, 0, 2 * Math.PI); wctx.fillStyle = '#141414'; wctx.fill();
 }
