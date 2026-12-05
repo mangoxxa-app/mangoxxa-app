@@ -1020,7 +1020,7 @@ function renderPts(b) {
   $('ptsNum').textContent = b.pts;
   $('ptsRub').textContent = '≈ ' + Math.round(b.pts * CONFIG.RUB_PER_BYN).toLocaleString('ru-RU') + ' ₽';
   $('ptsLevel').textContent = b.level + ' · ' + b.pct + '% с покупок';
-  $('spinFree').disabled = spinning || !b.freeReady;
+    $('spinFree').classList.toggle('is-off', spinning || !b.freeReady);
   $('spinFree').textContent = b.freeReady ? '🎁 Бесплатное вращение' : '🎁 Бесплатно через ' + fmtLeft(b.freeInMs);
   $('spinPaid').disabled = spinning || b.pts < 30;
 }
