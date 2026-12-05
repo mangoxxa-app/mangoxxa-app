@@ -523,6 +523,11 @@ input[type="checkbox"] {
   font-weight: 700;
   margin-top: 6px;
 }
+ /* ===== ВЫКУПЫ: ровная сетка шагов ===== */
+.batch-card { box-sizing: border-box; overflow: hidden; }
+.batch-card .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.batch-card .st { min-width: 0; overflow: hidden; }
+.batch-card .st span { font-size: 11px; white-space: normal; overflow-wrap: anywhere; } 
 </style>
 </head>
 <body>
