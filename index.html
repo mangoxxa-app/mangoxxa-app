@@ -265,6 +265,27 @@ body {
   background: var(--bg);
   color: var(--text);
 }
+  /* ===== ТЁМНЫЕ КАРТОЧКИ (фикс читаемости) ===== */
+:root {
+  --card2: #1d2420;
+}
+.fcard,
+.fcard:nth-child(1),
+.fcard:nth-child(2),
+.fcard:nth-child(3),
+.fcard:nth-child(4),
+.tip {
+  background: var(--card) !important;
+  border-color: var(--line) !important;
+}
+.fcard .ic {
+  background: var(--card2) !important;
+}
+.hero,
+.hero-card,
+.intro-card {
+  background: var(--card) !important;
+}
 </style>
 </head>
 <body>
